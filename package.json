@@ -1,0 +1,20 @@
+{
+  "name": "pr1",
+  "version": "1.0.0",
+  "description": "In this Practical Task you will work with pure Node.js without any frameworks and external libraries.",
+  "homepage": "https://github.com/geniusx1990/nodejs#readme",
+  "bugs": {
+    "url": "https://github.com/geniusx1990/nodejs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geniusx1990/nodejs.git"
+  },
+  "license": "ISC",
+  "author": "Matsvei Khmialnitski",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
