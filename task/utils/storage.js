@@ -1,36 +1,49 @@
-const fs = require('fs');
+const fs = require('fs').promises;
 const path = require('path');
 const Student = require('../models/Student');
 
-function saveToJSON(data, filePath) {
+async function saveToJSON(data, filePath) {
     const json = JSON.stringify(data, null, 2);
 
     const dir = path.dirname(filePath);
-    if (!fs.existsSync(dir)) {
-        fs.mkdirSync(dir, {recursive: true});
+
+    try {
+        await fs.mkdir(dir, {recursive: true});
+        await fs.writeFile(filePath, json, 'utf8');
+    } catch (error) {
+        console.log(error);
+        throw error
     }
 
-    fs.writeFileSync(filePath, json, 'utf8');
 }
 
-function loadJSON(filePath) {
-    if (!fs.existsSync(filePath)) {
+async function loadJSON(filePath) {
+
+    try {
+        await fs.access(filePath);
+    }
+    catch {
         return [];
     }
 
-    const content = fs.readFileSync(filePath, 'utf8');
+    try {
+        const content = await fs.readFile(filePath, 'utf8');
 
-    if (content.trim() === '') {
-        return [];
+        if (content.trim() === '') {
+            return [];
+        }
+
+        const rawArray = JSON.parse(content);
+
+        const loadedStudents = rawArray.map(
+            (obj) => new Student(obj.id, obj.name, obj.age, obj.group)
+        );
+
+        return loadedStudents;
+    } catch (err) {
+        console.error('Error while loading JSON:', err);
+        throw err;
     }
-
-    const rawArray = JSON.parse(content);
-
-    const loadedStudents = rawArray.map(obj => {
-        return new Student(obj.id, obj.name, obj.age, obj.group);
-    });
-
-    return loadedStudents;
 }
 
 module.exports = {

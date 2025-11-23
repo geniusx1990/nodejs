@@ -1,3 +1,4 @@
+const EventEmitter = require('events');
 const Student = require('../models/Student');
 
 const students = [
@@ -6,12 +7,16 @@ const students = [
     new Student("3", "Mike Johnson", 18, 2),
 ];
 
+const studentEvents = new EventEmitter();
+
 function addStudent(name, age, grade) {
     const newId = String(students.length + 1);
 
     const newStudent = new Student(newId, name, age, grade);
 
     students.push(newStudent);
+
+    studentEvents.emit('student:added', newStudent);
 
     return newStudent;
 
@@ -25,41 +30,36 @@ function removeStudent(id) {
         if (student.id === id) {
 
             const removedStudents = students.splice(i, 1);
+            const removed = removedStudents[0];
+            studentEvents.emit('student:removed', removed);
 
-            return removedStudents[0];
+            return removed;
         }
     }
 
+    studentEvents.emit('student:remove:notFound', { id });
     return null;
 }
 
 function getStudentById(id) {
-    for (let i = 0; i < students.length; i++) {
-        const student = students[i];
+    const student = students.find((student) => student.id === id) || null;
 
-        if (student.id === id) {
-            return student;
-        }
-    }
+    studentEvents.emit('student:getById', { id, found: !!student });
 
-    return null;
+    return student;
 }
 
 function getStudentsByGroup(group) {
-    const result = [];
+    const result = students.filter((student) => student.group === group);
 
-    for (let i = 0; i < students.length; i++) {
-        const student = students[i];
-
-        if (student.group === group) {
-            result.push(student);
-        }
-    }
+    studentEvents.emit('student:getByGroup', { group, count: result.length });
 
     return result;
 }
 
+
 function getAllStudents() {
+    studentEvents.emit('student:getAll', { count: students.length });
     return students;
 }
 
@@ -68,7 +68,11 @@ function calculateAverageAge() {
     if (students.length === 0) return 0;
 
     const sum = students.reduce((acc, student) => acc + student.age, 0);
-    return sum / students.length;
+    const averageAge = sum / students.length;
+
+    studentEvents.emit('student:averageAge', { averageAge: averageAge });
+
+    return averageAge;
 }
 
 module.exports = {
@@ -79,4 +83,5 @@ module.exports = {
     getStudentsByGroup,
     getAllStudents,
     calculateAverageAge,
+    studentEvents,
 };
