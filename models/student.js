@@ -22,6 +22,11 @@ module.exports = (sequelize, DataTypes) => {
                 allowNull: false,
                 field: "group_id",
             },
+            userId: {
+                type: DataTypes.UUID,
+                allowNull: true,
+                field: "user_id"
+            },
         },
         {
             tableName: "students",
