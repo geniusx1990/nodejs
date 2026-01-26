@@ -1,3 +1,23 @@
+/**
+ * @openapi
+ * tags:
+ *   - name: Students
+ *     description: Students management
+ */
+
+/**
+ * @openapi
+ * /api/students:
+ *   get:
+ *     summary: Get all students (teacher/admin)
+ *     tags: [Students]
+ *     security: [{ bearerAuth: [] }]
+ *     responses:
+ *       200: { description: OK }
+ *       401: { description: Unauthorized }
+ *       403: { description: Forbidden }
+ */
+
 const express = require("express");
 const { validate, createStudentSchema, patchStudentSchema } = require("../validators/student");
 const { authorizeRoles } = require("../middleware/authorize");
