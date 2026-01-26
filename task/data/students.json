@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "name": "John Doe",
+    "age": 20,
+    "group": 2
+  },
+  {
+    "id": "3",
+    "name": "Mike Johnson",
+    "age": 18,
+    "group": 2
+  },
+  {
+    "id": "4",
+    "name": "Alice Brown",
+    "age": 21,
+    "group": 1
+  },
+  {
+    "id": "4",
+    "name": "Alice Brown",
+    "age": 21,
+    "group": 1
+  },
+  {
+    "id": "5",
+    "name": "Alice Brown",
+    "age": 21,
+    "group": 1
+  },
+  {
+    "id": "6",
+    "name": "Alice Brown",
+    "age": 21,
+    "group": 1
+  },
+  {
+    "id": "7",
+    "name": "Alice Brown",
+    "age": 21,
+    "group": 1
+  }
+]
