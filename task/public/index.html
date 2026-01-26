@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>CV — Junior Node.js Developer</title>
+    <link rel="icon" href="/favicon.ico"/>
+    <link rel="stylesheet" href="/style.css"/>
+</head>
+
+<body>
+<main class="card">
+    <header class="header">
+        <div>
+            <h1 class="name">Matsvei Khmialnitski</h1>
+            <p class="role">Junior Node.js Developer</p>
+        </div>
+
+        <div class="actions">
+            <button id="copyEmailBtn" class="btn" type="button" title="Скопировать email">
+                Copy email
+            </button>
+            <a class="btn btn-ghost" href="/request">Request details</a>
+        </div>
+    </header>
+
+    <section class="grid">
+        <div class="block">
+            <h2>Контакты</h2>
+            <ul class="list">
+                <li><span class="muted">Email:</span> <span id="email">matsvei@example.com</span></li>
+                <li><span class="muted">GitHub:</span> github.com/geniusx1990</li>
+                <li><span class="muted">Location:</span> Vilnius / Remote</li>
+            </ul>
+        </div>
+
+        <div class="block">
+            <h2>Skills</h2>
+            <ul class="tags">
+                <li>Node.js</li>
+                <li>Express</li>
+                <li>Async I/O</li>
+                <li>REST API</li>
+                <li>EventEmitter</li>
+                <li>Git</li>
+            </ul>
+        </div>
+
+        <div class="block">
+            <h2>Projects</h2>
+            <div class="item">
+                <div class="item-title">Student Management System (API)</div>
+                <div class="muted">CRUD, JSON storage, backups, EventEmitter</div>
+            </div>
+            <div class="item">
+                <div class="item-title">Mini HTTP Server</div>
+                <div class="muted">Static files, request inspector</div>
+            </div>
+        </div>
+
+        <div class="block">
+            <h2>О себе</h2>
+            <p class="text">
+                I'm learning to write reliable Node.js services: asynchronous operations, correct HTTP statuses, error
+                handling, and neat architecture.
+            </p>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <span class="muted">Last update:</span>
+        <span id="lastUpdate"></span>
+    </footer>
+</main>
+
+<script src="/script.js"></script>
+</body>
+</html>
