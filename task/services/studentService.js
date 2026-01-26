@@ -75,6 +75,29 @@ function calculateAverageAge() {
     return averageAge;
 }
 
+function replaceStudents(newStudents) {
+    students.length = 0;
+    students.push(...newStudents);
+    studentEvents.emit("student:replaced", { count: students.length });
+    return students;
+}
+
+function updateStudent(id, patch) {
+    const student = students.find((s) => s.id === id);
+    if (!student) {
+        studentEvents.emit("student:update:notFound", { id });
+        return null;
+    }
+
+    if (patch.name !== undefined) student.name = patch.name;
+    if (patch.age !== undefined) student.age = patch.age;
+    if (patch.group !== undefined) student.group = patch.group;
+
+    studentEvents.emit("student:updated", { id });
+    return student;
+}
+
+
 module.exports = {
     students,
     addStudent,
@@ -83,5 +106,7 @@ module.exports = {
     getStudentsByGroup,
     getAllStudents,
     calculateAverageAge,
+    replaceStudents,
+    updateStudent,
     studentEvents,
 };
