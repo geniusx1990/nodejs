@@ -1,0 +1,42 @@
+{
+  "name": "pr1",
+  "version": "1.0.0",
+  "description": "In this Practical Task you will work with pure Node.js without any frameworks and external libraries.",
+  "homepage": "https://github.com/geniusx1990/nodejs#readme",
+  "bugs": {
+    "url": "https://github.com/geniusx1990/nodejs/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/geniusx1990/nodejs.git"
+  },
+  "license": "ISC",
+  "author": "Matsvei Khmialnitski",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "NODE_ENV=test jest",
+    "test:coverage": "NODE_ENV=test jest --coverage --runInBand",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "express-status-monitor": "^1.3.4",
+    "joi": "^18.0.2",
+    "jsonwebtoken": "^9.0.3",
+    "pg": "^8.17.2",
+    "pg-hstore": "^2.3.4",
+    "sequelize": "^6.37.7",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "jest": "^30.2.0",
+    "sequelize-cli": "^6.6.5",
+    "supertest": "^7.2.2"
+  }
+}
