@@ -16,10 +16,12 @@
   "main": "index.js",
   "scripts": {
     "test": "NODE_ENV=test jest",
+    "test:coverage": "NODE_ENV=test jest --coverage --runInBand",
     "start": "node server.js"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "compression": "^1.8.1",
     "dotenv": "^17.2.3",
     "express": "^5.2.1",
     "express-status-monitor": "^1.3.4",

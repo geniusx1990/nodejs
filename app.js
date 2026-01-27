@@ -7,6 +7,7 @@ const swaggerSpec = require("./swagger");
 const { createLogger } = require("./utils/logger");
 const { requestLogger } = require("./middleware/requestLogger");
 const { authenticateJWT } = require("./middleware/authenticate");
+const { authorizeRoles } = require("./middleware/authorize");
 
 const createAuthRouter = require("./routes/auth");
 const createStudentsRouter = require("./routes/students");
@@ -15,12 +16,14 @@ const createGradesRouter = require("./routes/grades");
 function createApp(db) {
     const app = express();
     const logger = createLogger();
+    var compression = require('compression')
 
     app.use(express.json());
     app.use(requestLogger(logger));
+    app.use(compression());
 
     // monitoring
-    app.use(statusMonitor());
+    app.use("/admin/status", authenticateJWT, authorizeRoles("teacher", "admin"), statusMonitor());
 
     // swagger
     app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
